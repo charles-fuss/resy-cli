@@ -57,3 +57,13 @@
 #                   echo "Attempt: time=$t"
 #                   "$BIN" book --partySize "$PARTY_SIZE" --reservationDate "$RES_DATE" --reservationTimes "$t" --venueId "$VENUE_ID" || true
 #                 done
+
+jan 17th
+try anything (try 9pm, 7-9pm)
+#actual jamaican shii
+.\resy-cli.exe book --partySize=6 --reservationDate=2026-01-17 --reservationTimes=21:00:00 --venueId=65452
+# if you secure the 9pm use this shit
+.\resy-cli.exe book --partySize=6 --reservationDate=2026-01-17 --reservationTimes=19:30:00 --venueId=65452
+
+#test astoria place (2100=9pm) -- this worked
+.\resy-cli.exe book --partySize=6 --reservationDate=2025-12-29 --reservationTimes=21:00:00 --venueId=65245
