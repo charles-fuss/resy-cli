@@ -84,11 +84,9 @@ var bookCmd = &cobra.Command{
 			logDir = cwd
 		}
 
-		venueDetails, _ := book.FetchVenueDetails(venueId)
-		venueName := "unknown-venue"
-		if venueDetails != nil && venueDetails.Name != "" {
-			venueName = venueDetails.Name
-		}
+		// Don't call book.FetchVenueDetails here: it was only used for the log
+		// filename and doubled our request count against Resy's rate limit.
+		venueName := "venue-" + venueId
 
 		formattedTime := time.Now().Format("Mon Jan _2 15-04-05 2006") // use hyphens instead of colons for filenames
 		fileName := sanitizeFilename(fmt.Sprintf("%s_%s.log", venueName, formattedTime))
