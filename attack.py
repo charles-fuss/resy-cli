@@ -30,8 +30,8 @@ ALL_DINNER_TIMES = [
 # Rate-limit budget (from 11/29-11/30 logs): Resy 429s after ~20-40 /4/find
 # requests in a burst, and the window appears to reset on the minute.
 # Pace launches instead of bursting: 1 process per `interval` seconds,
-# at most `threads` in flight. 3 commands x 3 rounds (-p) = 9 attempts
-# ~= 4.5s of coverage from release; job is killed on the first booking.
+# at most `threads` in flight. 3 commands x 5 rounds (-p) = 15 attempts
+# ~= 7.5s of coverage from release; job is killed on the first booking.
 CONCURRENCY = {
     "threads": 3,
     "commands": 3,
@@ -152,7 +152,7 @@ def main():
         sys.exit(1)
     wait_for_release(args.venues)
     if args.prod:
-        for _ in range(3):
+        for _ in range(5):
             asyncio.run(fire(args))
     else:
         asyncio.run(fire(args))
